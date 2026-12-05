@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecteur musique</title>
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+<style>
+  body { margin:0; padding:14px; font-family:'Cinzel','Georgia',serif;
+    background: linear-gradient(135deg,#1a0830,#4a2080 50%,#2a1050);
+    color:#f0e6d2; min-height:100vh; }
+  h1 { color:#d4af37; text-align:center; margin:6px 0 12px; font-size:1.3em; }
+  audio { width:100%; margin:8px 0; }
+  .now { background:rgba(255,255,255,0.08); padding:10px 12px;
+    border:1px solid #d4af37; border-radius:8px; text-align:center;
+    word-break:break-word; margin:8px 0 14px; font-weight:bold; color:#ffe; }
+  ul { list-style:none; padding:0; margin:0; max-height:340px; overflow-y:auto;
+    border-top:1px solid rgba(212,175,55,0.4); }
+  li { padding:8px 10px; border-bottom:1px solid rgba(212,175,55,0.18);
+    cursor:pointer; transition:background 0.15s; }
+  li:hover { background:rgba(212,175,55,0.18); }
+  li.active { background:rgba(212,175,55,0.35); color:#fff; }
+  .ctrls { display:flex; gap:8px; justify-content:center; margin:8px 0; }
+  .ctrls button { padding:6px 16px; background:#2e7d4f; color:#fff;
+    border:1px solid #d4af37; border-radius:6px; cursor:pointer; font-family:inherit; }
+  .ctrls button:hover { background:#3a9560; }
+  .hint { text-align:center; font-size:0.85em; opacity:0.75; margin-top:10px; }
+</style>
+
+    <link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+    <link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+    <script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js" defer></script>
+    <script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+</head>
+<body>
+<h1>Lecteur musique</h1>
+<div class="now" id="now">Aucun morceau sélectionné</div>
+<audio id="player" controls></audio>
+<div class="ctrls">
+  <button id="prev" type="button">⏮ Précédent</button>
+  <button id="next" type="button">Suivant ⏭</button>
+</div>
+<ul id="list"></ul>
+<p class="hint">Cette fenêtre reste ouverte pendant la navigation sur le site.</p>
+<script>
+var TRACKS = [{"name":"Musique (1).mp3","url":"Musique%20%281%29.mp3"},{"name":"Musique (2).mp3","url":"Musique%20%282%29.mp3"},{"name":"Musique (3).mp3","url":"Musique%20%283%29.mp3"},{"name":"Musique (4).mp3","url":"Musique%20%284%29.mp3"},{"name":"Musique (5).mp3","url":"Musique%20%285%29.mp3"},{"name":"Musique (6).mp3","url":"Musique%20%286%29.mp3"},{"name":"Musique (7).mp3","url":"Musique%20%287%29.mp3"}];
+var i = 0;
+var p = document.getElementById('player');
+var now = document.getElementById('now');
+var list = document.getElementById('list');
+function render(){
+  list.innerHTML = '';
+  TRACKS.forEach(function(t, idx){
+    var li = document.createElement('li');
+    li.textContent = t.name;
+    if (idx === i) li.classList.add('active');
+    li.addEventListener('click', function(){ play(idx); });
+    list.appendChild(li);
+  });
+}
+function play(idx){
+  if (!TRACKS.length) return;
+  i = (idx + TRACKS.length) % TRACKS.length;
+  p.src = TRACKS[i].url;
+  now.textContent = TRACKS[i].name;
+  p.play().catch(function(){});
+  render();
+}
+p.addEventListener('ended', function(){ play(i+1); });
+document.getElementById('prev').addEventListener('click', function(){ play(i-1); });
+document.getElementById('next').addEventListener('click', function(){ play(i+1); });
+if (TRACKS.length){
+  now.textContent = TRACKS[0].name;
+  p.src = TRACKS[0].url;
+}
+render();
+</script>
+</body>
+</html>
